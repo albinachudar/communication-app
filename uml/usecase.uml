@@ -1,0 +1,60 @@
+@startuml
+left to right direction
+actor User as U
+
+rectangle "CRM система" {
+  (Аутентификация) as UC1
+  (Управление профилем) as UC2
+  
+  rectangle "Партнеры" {
+    (Поиск/фильтрация) as UC3_1
+    (Добавление/редактирование) as UC3_2
+    (Удаление) as UC3_3
+  }
+  
+  rectangle "Контакты" {
+    (Добавление контакта) as UC4_1
+    (Редактирование контакта) as UC4_2
+    (Удаление контакта) as UC4_3
+  }
+  
+  rectangle "Переговоры" {
+    (Запись переговоров) as UC5_1
+    (Отслеживание) as UC5_2
+  }
+  
+  rectangle "Календарь" {
+    (Просмотр событий) as UC6_1
+    (Управление датами) as UC6_2
+  }
+}
+
+' Основные связи
+U --> UC1
+U --> UC2
+U --> UC3_1
+U --> UC3_2
+U --> UC3_3
+U --> UC4_1
+U --> UC4_2
+U --> UC4_3
+U --> UC5_1
+U --> UC5_2
+U --> UC6_1
+U --> UC6_2
+
+' Дополнительные связи
+UC3_2 .> UC3_1 : extends
+UC3_3 .> UC3_1 : extends
+UC6_2 .> UC6_1 : extends
+
+note right of UC3_1 
+  Полный CRUD для организаций
+  + просмотр деталей
+end note
+
+note left of UC6_1 
+  Включает повторяющиеся
+  события
+end note
+@enduml

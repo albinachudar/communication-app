@@ -1,0 +1,72 @@
+@startuml
+
+class PartnerInfoDialog {
+  - organization_id: int
+  - contacts: List
+  - employees: List
+  + load_partner_data()
+  + load_contacts()
+  + save_changes()
+  + delete_partner()
+  + add_contact()
+  + remove_contact()
+  + open_important_dates()
+}
+
+class ImportantDatesDialog {
+  - organization_id: int
+  - conn: Connection
+  - events: List
+  + load_events()
+  + setup_calendar()
+  + open_add_event_dialog()
+  + delete_selected_event()
+}
+
+class AddContactDialog {
+  - organization_id: int
+  + add_contact()
+}
+
+class ContactSelectorDialog {
+  - org_id: int
+  + load_contacts()
+  + get_selected_contact()
+}
+
+class OrganizationInfo {
+  - organization_id: int
+  - full_name: str
+  - communication_area: str
+  - data_reg: Date
+  - copf: str
+  - lic: str
+}
+
+class Requisites {
+  - organization_id: int
+  - short_name: str
+  - email: str
+  - postal_address: str
+  - ogrn: str
+  - director_name: str
+  - director_position: str
+  - additional_info: str
+}
+
+class ContactPersons {
+  - id: int
+  - org_id: int
+  - name_cp: str
+  - phone_cp: str
+  - position_cp: str
+}
+
+PartnerInfoDialog --> ImportantDatesDialog
+PartnerInfoDialog --> AddContactDialog
+PartnerInfoDialog --> ContactSelectorDialog
+PartnerInfoDialog --> OrganizationInfo
+PartnerInfoDialog --> Requisites
+PartnerInfoDialog --> ContactPersons
+
+@enduml

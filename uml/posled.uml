@@ -1,0 +1,57 @@
+@startuml
+
+actor User
+participant "PartnerInfoDialog" as PID
+participant "ImportantDatesDialog" as IDD
+participant "AddContactDialog" as ACD
+participant "Database" as DB
+
+User -> PID: Открывает профиль организации
+PID -> DB: Запрос данных
+DB --> PID: Возвращает данные
+PID -> User: Отображает информацию
+
+group Редактирование основных данных
+  User -> PID: Изменяет поля
+  User -> PID: Нажимает "Сохранить"
+  PID -> DB: Сохраняет изменения
+  DB --> PID: Подтверждение
+  PID -> User: Показывает уведомление
+end
+
+group Работа с контактами
+  User -> PID: Нажимает "Добавить контакт"
+  PID -> ACD: Открывает диалог
+  ACD -> User: Запрашивает данные
+  User -> ACD: Вводит данные
+  ACD -> DB: Сохраняет контакт
+  DB --> ACD: Подтверждение
+  ACD -> PID: Закрывается
+  PID -> DB: Запрашивает обновленный список
+  DB --> PID: Новые контакты
+  PID -> User: Обновляет таблицу
+end
+
+group Работа с важными датами
+  User -> PID: Нажимает "Важные даты"
+  PID -> IDD: Открывает диалог (org_id)
+  IDD -> DB: Запрашивает события
+  DB --> IDD: Возвращает список
+  IDD -> User: Отображает календарь и таблицу
+  
+  User -> IDD: Добавляет новую дату
+  IDD -> DB: Сохраняет событие
+  DB --> IDD: Подтверждение
+  IDD -> User: Обновляет интерфейс
+end
+
+group Удаление партнера
+  User -> PID: Нажимает "Удалить"
+  PID -> User: Запрашивает подтверждение
+  User -> PID: Подтверждает
+  PID -> DB: Удаляет данные
+  DB --> PID: Подтверждение
+  PID -> User: Закрывает диалог
+end
+
+@enduml

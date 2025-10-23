@@ -1,0 +1,9 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/resourses">
+        <file>resourses/images/icon.png</file>
+        <file>resourses/images/user.png</file>
+        <file>resourses/images/left-arrow.png</file>
+        <file>resourses/images/search.png</file>
+    </qresource>
+</RCC>
